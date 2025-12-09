@@ -1,0 +1,5 @@
+# Put your invoice URLs here, one per line.
+# Lines starting with # are ignored.
+# Example:
+# https://example.com/invoice1.pdf
+# https://example.com/invoice2.pdf

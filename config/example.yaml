@@ -1,0 +1,33 @@
+# Test Configuration
+
+system:
+  api_base_url: 'http://localhost:1234/v1'
+  model: 'qwen/qwen3-vl-8b'
+  temperature: 0.1
+  max_tokens: 500
+
+extraction:
+  prompt_template: 'Please extract invoice information.'
+  fields:
+    - name: 'invoice_number'
+      description: '发票号码'
+      type: 'string'
+      primary_key: true
+      column_header: 'No.'
+      width: 25
+
+    - name: 'amount'
+      description: '金额'
+      type: 'currency'
+      column_header: 'Total'
+      width: 15
+      sum_in_footer: true
+
+output:
+  source_dir: 'output/examples'
+  output_file: 'output/example_output.xlsx'
+  sheet_name: 'TestSheet'
+  extra_columns:
+    - header: 'File Link'
+      type: 'file_link'
+      width: 50
